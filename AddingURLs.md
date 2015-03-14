@@ -1,12 +1,12 @@
 Adding URLs to sitemap
 Single URL
-/**
- * @sitemap
- */
-public function actionIndex()
-{
-  ...
-}
+`/**`
+ `* @sitemap`
+ `*/`
+`public function actionIndex()`
+`{`
+  `...`
+`}`
 Single URL with parameters
 Parameters must be space-separated. URL will be resolved by action.
 
