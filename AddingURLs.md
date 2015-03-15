@@ -1,12 +1,14 @@
 Adding URLs to sitemap
 Single URL
-`/**
+```php
+/**
  * @sitemap
  */
 public function actionIndex()
 {
   ...
-}`
+}
+```
 Single URL with parameters
 Parameters must be space-separated. URL will be resolved by action.
 
