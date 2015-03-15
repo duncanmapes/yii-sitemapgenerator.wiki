@@ -1,5 +1,5 @@
-Adding URLs to sitemap
-Single URL
+#Adding URLs to sitemap
+##Single URL
 ```php
 /**
  * @sitemap
@@ -9,9 +9,9 @@ public function actionIndex()
   ...
 }
 ```
-Single URL with parameters
+##Single URL with parameters
 Parameters must be space-separated. URL will be resolved by action.
-
+``` php
 /**
  * @sitemap priority=0.5 lastmod=2012-12-25 changefreq=monthly
  */
@@ -19,9 +19,10 @@ public function actionIndex()
 {
   ...
 }
+```
 route=/site/index2 - overrides resolved route to URL.
 
-loc=http://www.example.com/ - overrides link generation via Yii::app()->createAbsoluteUrl(), escapes and inserts to URL's 'loc' xml attribute.
+loc=http://www.example.com/ - overrides link generation via _Yii::app()->createAbsoluteUrl()_, escapes and inserts to URL's 'loc' xml attribute.
 
 priority=0.5 - URLs priority attribute.
 
@@ -31,14 +32,15 @@ lastmod=2012-12-25 - URLs datetime of last modification. Will be formatted to W3
 
 dataSource=methodName - controllers public method, which will provide data for dynamic URLs generation (for examples see section of adding urls). More about these xml attributes: sitemap.xml tag definitions
 
-Note: all parameters are optional.
+Note: _all parameters are optional_.
 
-Predefined methods of adding URLs
+##Predefined methods of adding URLs
 Extension already has built-in methods for simple adding URLs based on CActiveRecord models and view files for CViewAction. Please see corresponding wiki articles AddingModelBasedUrls and AddingViewBasedUrls. If your case is more complex, you can add URLs with your own controllers method. See example below.
 
-Multiple (dynamic) URLs
+##Multiple (dynamic) URLs
 You can dynamically add URLs by setting dataSource parameter to controllers public method name, which will generate URLs data array. URLs will be created by Yii::app()->createAbsoluteUrl($route,$params).
 
+``` php
 /**
  * @sitemap dataSource=getModelsUrls
  */
@@ -57,4 +59,5 @@ public function getModelsUrls()
         );
     return $data;
 }
-Note: if @sitemap parameters is specified, they will be used as default for all parameters of URLs.
+```
+Note: _if @sitemap parameters is specified, they will be used as default for all parameters of URLs._
